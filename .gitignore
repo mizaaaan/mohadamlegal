@@ -1,0 +1,15 @@
+# Local configuration (contains database password) — create on the server only
+config.php
+
+# User-uploaded content lives only on the server
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# Local development database
+storage/*
+!storage/.htaccess
+
+.DS_Store
+Thumbs.db
+/node_modules
