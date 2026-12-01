@@ -28,14 +28,10 @@ $qs = fn (array $extra) => '?' . http_build_query(array_filter(array_merge(['cat
     </div>
 
     <?php if (!$articles): ?>
-      <?php
-        $filtered = $search !== '' || $category !== '';
-        $emptyTitle = $filtered ? 'No articles match <em>your search</em>' : 'Insights are <em>on their way</em>';
-        $emptyText = $filtered ? 'Try a different search term or category.' : 'Commentary and analysis on sports law will be published here soon.';
-        $emptyLink = $filtered ? url('articles') : url('contact');
-        $emptyLinkText = $filtered ? 'View all articles' : 'Get in touch';
-        require APP . '/views/partials/empty.php';
-      ?>
+      <div class="empty" data-reveal>
+        <p class="empty__title">No articles found.</p>
+        <p class="muted"><?= $search !== '' || $category !== '' ? 'Try a different search or category.' : 'New articles are coming soon.' ?></p>
+      </div>
     <?php else: ?>
       <?php
         $first = null;
