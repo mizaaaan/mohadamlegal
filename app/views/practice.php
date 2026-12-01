@@ -1,8 +1,8 @@
 <?php
-$eyebrow = 'Areas of practice';
+$eyebrow = t('practice.eyebrow');
 $num = '02';
-$heading = 'Legal expertise for<br>the <em>business of sport</em>';
-$lead = 'Focused, specialist advice for clubs, athletes, federations, agents and commercial partners — in Qatar and internationally.';
+$heading = t('practice.title');
+$lead = t('practice.lead');
 require APP . '/views/partials/page-hero.php';
 ?>
 
@@ -11,7 +11,7 @@ require APP . '/views/partials/page-hero.php';
     <div class="accordion" data-accordion>
       <?php foreach ($areas as $i => $area): ?>
         <div class="acc-item" id="<?= e($area['slug']) ?>" data-reveal>
-          <button class="acc-item__head" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="acc-<?= e($area['slug']) ?>" data-cursor="Open">
+          <button class="acc-item__head" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>" aria-controls="acc-<?= e($area['slug']) ?>" data-cursor="<?= e(t('cursor.open')) ?>">
             <span class="acc-item__num"><?= sprintf('%02d', $i + 1) ?></span>
             <span class="acc-item__icon" aria-hidden="true"><?php require APP . '/views/partials/icon-' . $area['slug'] . '.php'; ?></span>
             <span class="acc-item__title"><?= e($area['title']) ?></span>
@@ -35,12 +35,12 @@ require APP . '/views/partials/page-hero.php';
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> Who I represent</p>
-        <h2 class="h2" data-split>Trusted by those <em>who shape</em> the game</h2>
+        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> <?= e(t('practice.who')) ?></p>
+        <h2 class="h2" data-split><?= t('practice.who_title') ?></h2>
       </div>
     </div>
     <div class="clients__list" data-stagger>
-      <span>Professional clubs</span><span>Athletes</span><span>Federations</span><span>Agents &amp; intermediaries</span><span>Sponsors &amp; brands</span><span>Event organisers</span>
+      <?php foreach (t('clients') as $c): ?><span><?= e($c) ?></span><?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -49,15 +49,14 @@ require APP . '/views/partials/page-hero.php';
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> How we work</p>
-        <h2 class="h2" data-split>A clear process,<br><em>from first call to resolution</em></h2>
+        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> <?= e(t('practice.how')) ?></p>
+        <h2 class="h2" data-split><?= t('practice.how_title') ?></h2>
       </div>
     </div>
     <ol class="process__steps" data-stagger>
-      <li class="step"><span class="step__num">01</span><h3>Consultation</h3><p>A confidential conversation to understand your situation and objectives.</p></li>
-      <li class="step"><span class="step__num">02</span><h3>Assessment</h3><p>Review of contracts, regulations and evidence to identify risks and options.</p></li>
-      <li class="step"><span class="step__num">03</span><h3>Strategy</h3><p>A clear, written plan of action with realistic outcomes and timelines.</p></li>
-      <li class="step"><span class="step__num">04</span><h3>Resolution</h3><p>Negotiation, drafting or representation — until the matter is closed.</p></li>
+      <?php foreach (t('steps') as $i => [$title, $text]): ?>
+        <li class="step"><span class="step__num"><?= sprintf('%02d', $i + 1) ?></span><h3><?= e($title) ?></h3><p><?= e($text) ?></p></li>
+      <?php endforeach; ?>
     </ol>
   </div>
 </section>

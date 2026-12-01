@@ -165,4 +165,84 @@ function seed_demo_content(bool $withArticles = true, bool $withGallery = true):
         q('INSERT INTO gallery (file, thumb, width, height, caption, album, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
             [$path, $path, $g[2], $g[3], $g[0], $g[1], $n, now()]);
     }
+    migrate_schema();
+    apply_demo_translations();
+}
+
+/* ------------------------------------------------------------------ */
+/*  Schema upgrades (safe to run on every request)                     */
+/* ------------------------------------------------------------------ */
+
+const SCHEMA_VERSION = 2;
+
+function migrate_schema(): void
+{
+    $current = (int) setting('schema_version', '1');
+    if ($current >= SCHEMA_VERSION) {
+        return;
+    }
+
+    if ($current < 2) {
+        // v2: Arabic translations for articles and gallery captions
+        $columns = [
+            'articles' => ['title_ar' => 'VARCHAR(255) NULL', 'excerpt_ar' => 'VARCHAR(500) NULL', 'body_ar' => (db_driver() === 'sqlite' ? 'TEXT' : 'MEDIUMTEXT') . ' NULL',
+                           'meta_title_ar' => 'VARCHAR(255) NULL', 'meta_description_ar' => 'VARCHAR(320) NULL'],
+            'gallery'  => ['caption_ar' => 'VARCHAR(255) NULL'],
+        ];
+        foreach ($columns as $table => $cols) {
+            $existing = table_columns($table);
+            foreach ($cols as $name => $type) {
+                if (!in_array($name, $existing, true)) {
+                    db()->exec("ALTER TABLE $table ADD COLUMN $name $type");
+                }
+            }
+        }
+        apply_demo_translations();
+    }
+
+    save_setting('schema_version', (string) SCHEMA_VERSION);
+}
+
+function table_columns(string $table): array
+{
+    if (db_driver() === 'sqlite') {
+        return array_column(q_all("PRAGMA table_info($table)"), 'name');
+    }
+    return array_column(q_all("SHOW COLUMNS FROM $table"), 'Field');
+}
+
+/** Arabic versions of the sample content (only fills empty Arabic fields) */
+function apply_demo_translations(): void
+{
+    $body = '<p>هذه مقالة نموذجية لعرض شكل المقالات على الموقع. يمكن استبدالها بمقالتك من لوحة التحكم أو حذفها.</p>'
+          . '<h2>لماذا يهم ذلك</h2><p>الرياضة صناعة عالمية تلتقي فيها العقود والحوكمة والسمعة. والأطر القانونية الواضحة تحمي الرياضيين والأندية ونزاهة المنافسة على حد سواء.</p>'
+          . '<blockquote>المشورة القانونية الجيدة في الرياضة لا تهدف إلى كسب النزاعات، بل إلى منع وقوعها.</blockquote>'
+          . '<h2>اعتبارات أساسية</h2><ul><li>استقرار العقود وإنهاؤها لسبب مشروع</li><li>فترات التسجيل وشهادات الانتقال الدولية</li><li>التعويض عن التدريب ومساهمات التضامن</li><li>بنود تسوية النزاعات والجهة المختصة</li></ul>'
+          . '<p>لكل حالة ظروفها الخاصة. للحصول على استشارة بشأن حالة محددة، يُرجى التواصل عبر صفحة الاتصال.</p>';
+
+    $articles = [
+        'understanding-fifas-regulations-on-the-status-and-transfer-of-players' => ['فهم لوائح الفيفا بشأن أوضاع اللاعبين وانتقالاتهم', 'دليل عملي للقواعد التي تحكم الانتقالات الدولية واستقرار العقود والتعويض عن التدريب، وما يجب على الأندية واللاعبين مراعاته.'],
+        'understanding-fifa-s-regulations-on-the-status-and-transfer-of-players' => ['فهم لوائح الفيفا بشأن أوضاع اللاعبين وانتقالاتهم', 'دليل عملي للقواعد التي تحكم الانتقالات الدولية واستقرار العقود والتعويض عن التدريب، وما يجب على الأندية واللاعبين مراعاته.'],
+        'how-the-court-of-arbitration-for-sport-resolves-disputes' => ['كيف تفصل محكمة التحكيم الرياضي في النزاعات', 'من تقديم الاستئناف إلى صدور الحكم النهائي: ما الذي يمكن توقعه عندما يصل نزاع رياضي إلى محكمة التحكيم الرياضي في لوزان.'],
+        'image-rights-and-sponsorship-protecting-an-athletes-brand' => ['حقوق الصورة والرعاية: حماية العلامة الشخصية للرياضي', 'لماذا أصبحت بنود حقوق الصورة أهم من أي وقت مضى، وكيف تُصاغ اتفاقيات رعاية تحمي الموهبة والشركاء معًا.'],
+        'image-rights-and-sponsorship-protecting-an-athlete-s-brand' => ['حقوق الصورة والرعاية: حماية العلامة الشخصية للرياضي', 'لماذا أصبحت بنود حقوق الصورة أهم من أي وقت مضى، وكيف تُصاغ اتفاقيات رعاية تحمي الموهبة والشركاء معًا.'],
+    ];
+    foreach ($articles as $slug => [$title, $excerpt]) {
+        q("UPDATE articles SET title_ar = ?, excerpt_ar = ?, body_ar = ? WHERE slug = ? AND (title_ar IS NULL OR title_ar = '')",
+            [$title, $excerpt, $body, $slug]);
+    }
+
+    $captions = [
+        'Annual Sports Law Conference, Doha'   => 'المؤتمر السنوي للقانون الرياضي، الدوحة',
+        'Legal Excellence Award'               => 'جائزة التميّز القانوني',
+        'Panel on Football Governance'         => 'جلسة نقاشية حول حوكمة كرة القدم',
+        'Club Signing Ceremony'                => 'حفل توقيع النادي',
+        'Guest Lecture — Sports Arbitration'   => 'محاضرة ضيف: التحكيم الرياضي',
+        'Recognition for Contribution to Sport' => 'تكريم للإسهام في خدمة الرياضة',
+        'International Federation Meeting'     => 'اجتماع الاتحاد الدولي',
+        'Moderating the Athlete Rights Forum'  => 'إدارة منتدى حقوق الرياضيين',
+    ];
+    foreach ($captions as $en => $ar) {
+        q("UPDATE gallery SET caption_ar = ? WHERE caption = ? AND (caption_ar IS NULL OR caption_ar = '')", [$ar, $en]);
+    }
 }

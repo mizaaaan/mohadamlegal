@@ -62,33 +62,41 @@
   /* ------------------------------------------------------------------
      Article editor (Quill)
   ------------------------------------------------------------------ */
-  var editorEl = $('[data-editor]');
-  if (editorEl && window.Quill) {
+  var editorEls = $$('[data-editor]');
+  if (editorEls.length && window.Quill) {
     var form = $('[data-article-form]');
-    var hidden = $('[data-editor-input]');
-    var wrap = editorEl.closest('.editor-wrap');
     var dirty = false;
+    var editors = [];
 
-    var quill = new Quill(editorEl, {
-      theme: 'snow',
-      placeholder: 'Start writing your article…',
-      modules: {
-        toolbar: {
-          container: [
-            [{ header: [2, 3, false] }],
-            ['bold', 'italic', 'underline'],
-            ['blockquote', { list: 'ordered' }, { list: 'bullet' }],
-            [{ align: [] }],
-            ['link', 'image'],
-            ['clean']
-          ],
-          handlers: { image: imageHandler }
-        },
-        clipboard: { matchVisual: false }
+    editorEls.forEach(function (el) {
+      var wrap = el.closest('.editor-wrap');
+      var quill = new Quill(el, {
+        theme: 'snow',
+        placeholder: el.getAttribute('data-placeholder') || '',
+        modules: {
+          toolbar: {
+            container: [
+              [{ header: [2, 3, false] }],
+              ['bold', 'italic', 'underline'],
+              ['blockquote', { list: 'ordered' }, { list: 'bullet' }],
+              [{ align: [] }],
+              ['link', 'image'],
+              ['clean']
+            ],
+            handlers: { image: function () { imageHandler(quill, wrap); } }
+          },
+          clipboard: { matchVisual: false }
+        }
+      });
+      if (el.getAttribute('data-rtl')) {
+        quill.root.setAttribute('dir', 'rtl');
+        quill.root.setAttribute('lang', 'ar');
       }
+      quill.on('text-change', function () { dirty = true; });
+      editors.push({ quill: quill, input: $('[data-editor-input="' + el.getAttribute('data-input') + '"]', form) });
     });
 
-    function imageHandler() {
+    function imageHandler(quill, wrap) {
       var input = document.createElement('input');
       input.type = 'file';
       input.accept = 'image/jpeg,image/png,image/webp,image/gif';
@@ -109,12 +117,25 @@
       input.click();
     }
 
-    quill.on('text-change', function () { dirty = true; });
+    // English / Arabic tabs
+    var tabs = $('[data-lang-tabs]');
+    if (tabs) {
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        $$('[data-tab]', tabs).forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        $$('[data-pane]', form).forEach(function (pane) { pane.hidden = pane.getAttribute('data-pane') !== btn.getAttribute('data-tab'); });
+      });
+    }
+
     $$('input, textarea, select', form).forEach(function (el) { el.addEventListener('change', function () { dirty = true; }); });
 
     form.addEventListener('submit', function () {
       // root.innerHTML (not getSemanticHTML, which turns spaces into &nbsp; in Quill 2.0.2)
-      hidden.value = quill.root.innerHTML;
+      editors.forEach(function (ed) {
+        var empty = ed.quill.getText().trim() === '' && !ed.quill.root.querySelector('img');
+        ed.input.value = empty ? '' : ed.quill.root.innerHTML;
+      });
       dirty = false;
     });
     window.addEventListener('beforeunload', function (e) {

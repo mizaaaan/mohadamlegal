@@ -29,5 +29,5 @@
 </div>
 
 <template data-photo-template>
-  <?php $g = ['id' => '__ID__', 'thumb' => '__THUMB__', 'file' => '__THUMB__', 'caption' => '', 'album' => '']; require APP . '/views/admin/partials/photo.php'; ?>
+  <?php $g = ['id' => '__ID__', 'thumb' => '__THUMB__', 'file' => '__THUMB__', 'caption' => '', 'caption_ar' => '', 'album' => '']; require APP . '/views/admin/partials/photo.php'; ?>
 </template>

@@ -21,7 +21,7 @@ $links = [
   <link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <?php if (!empty($editor)): ?><link rel="stylesheet" href="<?= asset('vendor/quill.snow.css') ?>"><?php endif; ?>
   <link rel="stylesheet" href="<?= asset('css/admin.css') ?>">
 </head>

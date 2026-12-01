@@ -213,6 +213,13 @@ function default_settings(): array
         'x'                => '',
         'notify_email'     => '',
         'portrait'         => '',
+        // Arabic versions (used on /ar pages)
+        'site_name_ar'        => 'محمد آدم',
+        'site_title_ar'       => 'محامٍ رياضي ومستشار قانوني',
+        'tagline_ar'          => 'نحمي اللعبة، ونرتقي بالرياضي.',
+        'meta_description_ar' => 'محمد آدم محامٍ رياضي ومستشار قانوني لنادٍ رياضي في قطر، متخصص في عقود اللاعبين والانتقالات والتحكيم الرياضي وحوكمة الأندية.',
+        'address_ar'          => 'الدوحة، دولة قطر',
+        'office_hours_ar'     => 'الأحد – الخميس، 9:00 – 17:00',
         'years'            => '10',
         'cases'            => '150',
         'clubs'            => '25',
@@ -243,6 +250,6 @@ function active(string $path, string $current): string
 function abort(int $code = 404): never
 {
     http_response_code($code);
-    view('404', ['pageTitle' => 'Page not found', 'bodyClass' => 'page-404']);
+    view('404', ['pageTitle' => t('404.title'), 'bodyClass' => 'page-404']);
     exit;
 }
