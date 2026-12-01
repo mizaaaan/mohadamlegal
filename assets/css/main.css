@@ -785,13 +785,13 @@ body:lang(ar) { font-size: 17px; line-height: 1.9; }
 
 /* Arabic script needs taller lines and roomier masks */
 :lang(ar) .hero__title { line-height: 1.2; font-size: clamp(64px, 11vw, 168px); font-weight: 400; }
-:lang(ar) .hero__line { padding-bottom: .12em; }
+:lang(ar) .hero__line { padding: .3em 0 .16em; margin: -.3em 0 -.16em; }
 :lang(ar) .page-hero__title, :lang(ar) .h2, :lang(ar) .post__title, :lang(ar) .footer-cta__title,
 :lang(ar) .philosophy__quote, :lang(ar) .feature-article__title, :lang(ar) .menu__link { line-height: 1.4; font-weight: 400; }
 :lang(ar) .page-hero__title { font-size: clamp(42px, 7vw, 108px); }
 :lang(ar) .h2 { font-size: clamp(34px, 5vw, 70px); }
 :lang(ar) .intro__statement, :lang(ar) .lead-serif { line-height: 1.6; font-weight: 400; }
-:lang(ar) .w { padding: .1em 0 .22em; margin: -.1em 0 -.22em; }
+:lang(ar) .w { padding: .3em 0 .26em; margin: -.3em 0 -.26em; }
 :lang(ar) .eyebrow, :lang(ar) .nav__link, :lang(ar) .btn, :lang(ar) .link-arrow, :lang(ar) .chip, :lang(ar) .tag,
 :lang(ar) .footer-col__title, :lang(ar) .stat__label, :lang(ar) .contact-item__label, :lang(ar) .brand__role,
 :lang(ar) .menu-toggle, :lang(ar) .article-card__more, :lang(ar) .to-top, :lang(ar) .back-link { font-size: 14px; }
