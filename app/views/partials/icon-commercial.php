@@ -1,0 +1,1 @@
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l5.5 11.3 12.5 1.8-9 8.8 2.1 12.4L24 33.4l-11.1 5.9L15 26.9 6 18.1l12.5-1.8z"/><circle cx="24" cy="22" r="4"/></svg>

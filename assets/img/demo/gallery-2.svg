@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1500" width="1100" height="1500">
+  <defs><radialGradient id="g" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#191c22"/><stop offset="1" stop-color="#0b0d10"/></radialGradient>
+  <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6A15B" stop-opacity=".10"/><stop offset="1" stop-color="#C6A15B" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1100" height="1500" fill="url(#g)"/>
+  <path d="M550 0L275 1500H825z" fill="url(#s)"/>
+  <g stroke="#C6A15B" fill="none" stroke-width="1.6" opacity=".85">
+      <path d="M418 330h264v210.00000000000003a132 132 0 0 1 -264 0z"/>
+      <path d="M418 390h-77.00000000000001a66 66 0 0 0 88 150M682 390h77.00000000000001a66 66 0 0 1 -88 150"/>
+      <path d="M550 720v180M462 900h176v90h-176z"/>
+      <circle cx="550" cy="630" r="330" opacity=".25"/></g>
+  <text x="66" y="1410" fill="#C6A15B" fill-opacity=".55" font-family="Georgia, serif" font-size="42" letter-spacing="9">SAMPLE IMAGE</text>
+</svg>
