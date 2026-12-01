@@ -883,3 +883,6 @@ body:lang(ar) { font-size: 17px; line-height: 1.9; }
   /* Office and contact details get the full width so the email never breaks */
   .footer-col:nth-child(-n+2) { grid-column: 1 / -1; }
 }
+/* Arabic giant footer name: room for the madda above "آ" and the tail of "م" */
+:lang(ar) .footer-giant { line-height: 1.5; margin-bottom: -.12em; }
+:lang(ar) .footer-giant span { padding-top: .08em; }
