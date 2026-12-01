@@ -9,21 +9,6 @@
   </div>
 </div>
 
-<?php $noArticles = ($stats['published'] + $stats['drafts']) === 0; $noPhotos = $stats['photos'] === 0; ?>
-<?php if ($noArticles || $noPhotos): ?>
-  <section class="panel sample-panel">
-    <div>
-      <h3>Preview the full design</h3>
-      <p>Your website has no <?= $noArticles && $noPhotos ? 'articles or photos' : ($noArticles ? 'articles' : 'gallery photos') ?> yet, so some sections are hidden.
-      Add sample content to see how everything looks. You can edit or delete it later.</p>
-    </div>
-    <form method="post" action="<?= url('admin/sample-content') ?>">
-      <?= csrf_field() ?>
-      <button class="abtn" type="submit">Add sample content</button>
-    </form>
-  </section>
-<?php endif; ?>
-
 <div class="stat-cards">
   <a class="stat-card" href="<?= url('admin/articles?status=published') ?>"><span>Published articles</span><strong><?= $stats['published'] ?></strong></a>
   <a class="stat-card" href="<?= url('admin/articles?status=draft') ?>"><span>Drafts</span><strong><?= $stats['drafts'] ?></strong></a>

@@ -2,7 +2,7 @@
 $name = setting('site_name', 'Mohammad Adam');
 $eyebrow = 'About';
 $num = '01';
-$heading = 'Advocate for the <em>game</em>,<br>counsel to those who play&nbsp;it';
+$heading = 'Advocate for the <em>game</em>,<br>counsel to those who play it';
 $lead = null;
 require APP . '/views/partials/page-hero.php';
 

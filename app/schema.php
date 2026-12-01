@@ -110,7 +110,7 @@ function save_setting(string $key, string $value): void
 }
 
 /** Sample content so the site looks complete before real content is added */
-function seed_demo_content(bool $withArticles = true, bool $withGallery = true): void
+function seed_demo_content(): void
 {
     $articles = [
         [
@@ -140,7 +140,7 @@ function seed_demo_content(bool $withArticles = true, bool $withGallery = true):
           . '<p>Every case is different. For advice on a specific situation, please get in touch through the contact page.</p>';
 
     $i = 0;
-    foreach ($withArticles ? $articles : [] as $a) {
+    foreach ($articles as $a) {
         $date = date('Y-m-d H:i:s', strtotime('-' . ($i * 12 + 2) . ' days'));
         q('INSERT INTO articles (title, slug, excerpt, body, cover, category, status, featured, published_at, created_at, updated_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
@@ -160,7 +160,7 @@ function seed_demo_content(bool $withArticles = true, bool $withGallery = true):
         ['International Federation Meeting', 'Events', 1600, 1050],
         ['Moderating the Athlete Rights Forum', 'Conferences', 1100, 1450],
     ];
-    foreach ($withGallery ? $gallery : [] as $n => $g) {
+    foreach ($gallery as $n => $g) {
         $path = '/assets/img/demo/gallery-' . ($n + 1) . '.svg';
         q('INSERT INTO gallery (file, thumb, width, height, caption, album, sort_order, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
             [$path, $path, $g[2], $g[3], $g[0], $g[1], $n, now()]);

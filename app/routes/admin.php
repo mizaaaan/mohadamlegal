@@ -36,9 +36,6 @@ function admin_dispatch(string $path): void
         case $path === '/admin':
             admin_dashboard();
             return;
-        case $path === '/admin/sample-content':
-            admin_sample_content();
-            return;
         case $path === '/admin/articles':
             admin_articles();
             return;
@@ -168,22 +165,6 @@ function admin_dashboard(): void
         'articles'  => q_all('SELECT id, title, status, updated_at FROM articles ORDER BY updated_at DESC LIMIT 5'),
         'messages'  => q_all('SELECT id, name, subject, is_read, created_at FROM messages ORDER BY created_at DESC LIMIT 5'),
     ]);
-}
-
-/** Adds sample articles and/or photos, only where none exist yet */
-function admin_sample_content(): void
-{
-    if (!is_post()) {
-        abort(405);
-    }
-    verify_csrf();
-    $noArticles = !(int) q_value('SELECT COUNT(*) FROM articles');
-    $noPhotos = !(int) q_value('SELECT COUNT(*) FROM gallery');
-    if ($noArticles || $noPhotos) {
-        seed_demo_content($noArticles, $noPhotos);
-        flash('success', 'Sample content added. Replace or delete it whenever you are ready.');
-    }
-    redirect(url('admin'));
 }
 
 /* ------------------------------------------------------------------ */
