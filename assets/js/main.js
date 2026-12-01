@@ -46,11 +46,12 @@
     var walk = function (node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
-          var parts = child.textContent.split(/(\s+)/);
+          // Split on normal whitespace only, so a non-breaking space keeps words together
+          var parts = child.textContent.split(/([ \t\n\r]+)/);
           var frag = document.createDocumentFragment();
           parts.forEach(function (p) {
             if (p === '') return;
-            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            if (/^[ \t\n\r]+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
             var w = document.createElement('span'); w.className = 'w';
             var i = document.createElement('span'); i.className = 'w__i';
             i.textContent = p; w.appendChild(i); frag.appendChild(w);

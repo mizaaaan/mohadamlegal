@@ -9,10 +9,13 @@ require APP . '/views/partials/page-hero.php';
 <section class="section section--tight">
   <div class="container">
     <?php if (!$items): ?>
-      <div class="empty" data-reveal>
-        <p class="empty__title">The gallery is being curated.</p>
-        <p class="muted">Photos will appear here soon.</p>
-      </div>
+      <?php
+        $emptyTitle = 'The gallery is <em>being curated</em>';
+        $emptyText = 'Photos from conferences, ceremonies and awards will appear here soon.';
+        $emptyLink = url('about');
+        $emptyLinkText = 'About Mohammad';
+        require APP . '/views/partials/empty.php';
+      ?>
     <?php else: ?>
       <?php if (count($albums) > 1): ?>
         <div class="chips chips--center" data-reveal data-gallery-filter>
