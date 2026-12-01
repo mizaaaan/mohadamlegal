@@ -30,6 +30,10 @@ function public_dispatch(string $path): void
             return;
         case $path === '/robots.txt':
             header('Content-Type: text/plain');
+            if (config('noindex')) {
+                echo "User-agent: *\nDisallow: /\n"; // preview mode
+                return;
+            }
             echo "User-agent: *\nDisallow: /admin\nSitemap: " . full_url('sitemap.xml') . "\n";
             return;
     }

@@ -24,6 +24,11 @@ if (!empty($GLOBALS['config']['debug'])) {
     ini_set('display_errors', '0');
 }
 
+// Preview mode: keep search engines away (e.g. on a temporary domain)
+if (!empty($GLOBALS['config']['noindex']) && !headers_sent()) {
+    header('X-Robots-Tag: noindex, nofollow');
+}
+
 date_default_timezone_set('Asia/Qatar');
 mb_internal_encoding('UTF-8');
 

@@ -22,6 +22,10 @@ return [
     // Address that the contact form sends from (create it in Hostinger Emails)
     'mail_from' => 'no-reply@mohaddam.com',
 
+    // Preview mode: hides the site from Google while it runs on Hostinger's
+    // temporary domain. Set to false once mohaddam.com is connected.
+    'noindex' => true,
+
     // Show detailed errors (keep false on the live site)
     'debug' => false,
 ];

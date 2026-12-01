@@ -23,6 +23,7 @@ $nav = [
   <meta name="description" content="<?= e($desc) ?>">
   <link rel="canonical" href="<?= e(full_url(ltrim($current, '/'))) ?>">
   <meta name="theme-color" content="#0B0D10">
+  <?php if (config('noindex')): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 
   <meta property="og:site_name" content="<?= e($siteName) ?>">
   <meta property="og:title" content="<?= e($fullTitle) ?>">

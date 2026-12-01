@@ -4,7 +4,20 @@ Once this is set up, every change merged into the `main` branch on GitHub goes l
 
 > Articles, gallery photos and messages live only on the server (database + `/uploads`). Deployments never touch them.
 
+**Plan:** first launch on Hostinger's **free temporary domain** (e.g. `something-123456.hostingersite.com`) so you and the client can review everything privately. When he approves, switch to **mohaddam.com** (see the end of this guide). Nothing has to be rebuilt.
+
 ---
+
+## 0. Create the website on a temporary domain
+
+hPanel → **Websites** → **Add website** (or **Create or migrate a website**)
+
+1. Choose **Empty website / Custom PHP** (not WordPress, not the Website Builder).
+2. When asked for a domain, choose **Use a temporary domain**. Hostinger creates a free address ending in `.hostingersite.com`.
+3. Open the new website's **Manage** page. Do steps 1–7 below *on this website*.
+4. Write down the temporary address. In step 4 it goes into `base_url`.
+
+> On the temporary domain, keep `'noindex' => true` in `config.php` (the default). This hides the preview from Google, so the temporary address never competes with mohaddam.com in search results.
 
 ## 1. Set the PHP version
 
@@ -52,7 +65,7 @@ hPanel → **File Manager** → `public_html`
 1. Right-click `config.sample.php` → **Copy**, and name the copy `config.php`.
 2. Edit `config.php`:
    ```php
-   'base_url' => 'https://mohaddam.com',
+   'base_url' => 'https://your-temporary-name.hostingersite.com', // later: https://mohaddam.com
    'db' => [
        'driver' => 'mysql',
        'host'   => 'localhost',
@@ -62,19 +75,23 @@ hPanel → **File Manager** → `public_html`
        'pass'   => 'your-database-password',
    ],
    'mail_from' => 'no-reply@mohaddam.com',
+   'noindex' => true,   // keep true while on the temporary domain
    'debug' => false,
    ```
 3. Save. Git ignores `config.php`, so deployments never overwrite it and the password never goes to GitHub.
 
 ## 5. Turn on SSL (HTTPS)
 
-hPanel → **Security → SSL** → install the free SSL certificate for `mohaddam.com`.
+hPanel → **Security → SSL** → install the free SSL certificate.
+The temporary `.hostingersite.com` address usually has SSL already. For `mohaddam.com`, install it when you switch domains.
 The site redirects all visitors to `https://` automatically.
 
 ## 6. Create an email address for the contact form
 
 hPanel → **Emails** → create `no-reply@mohaddam.com` (or whatever you put in `mail_from`).
 Contact-form messages are sent to the email set in **Dashboard → Settings**, and every message is also saved in **Dashboard → Messages**.
+
+> While on the temporary domain, contact-form **emails may not arrive** because the mohaddam.com mailbox isn't connected yet. That's expected. Messages are still saved in **Dashboard → Messages**. Do this step after switching to mohaddam.com.
 
 ## 7. First visit: create the admin account
 
@@ -102,6 +119,18 @@ Then:
 - [ ] Ask the developer to update the About-page biography, career timeline and credentials, which are currently sample text in `app/views/about.php`
 
 ---
+
+## Switching from the temporary domain to mohaddam.com
+
+When the client approves the preview:
+
+1. hPanel → the website → **Manage** → **Dashboard** → **Connect domain** (or *Change domain*), and choose **mohaddam.com**. Hostinger moves the site, so files, database and uploads stay as they are.
+2. hPanel → **Security → SSL**: install the free SSL certificate for `mohaddam.com`.
+3. In **File Manager**, edit `config.php`:
+   - `'base_url' => 'https://mohaddam.com',`
+   - `'noindex' => false,` (Google can now index the site)
+4. Check that the Git **Auto Deployment** is still connected (Advanced → GIT). If Hostinger changed the webhook URL, update it in GitHub → Settings → Webhooks.
+5. Optional: add the site to [Google Search Console](https://search.google.com/search-console) and submit `https://mohaddam.com/sitemap.xml`.
 
 ## Making changes later
 
