@@ -7,15 +7,33 @@ $pub = !empty($a['published_at']) ? date('Y-m-d\TH:i', strtotime($a['published_a
 <form method="post" enctype="multipart/form-data" class="editor-layout" data-article-form>
   <?= csrf_field() ?>
   <div class="editor-main">
-    <input class="title-input" name="title" placeholder="Article title" value="<?= e($a['title'] ?? '') ?>" required autofocus>
-    <label class="f f--inline"><span>Short summary (shown on article cards)</span>
-      <textarea name="excerpt" rows="2" maxlength="500" placeholder="One or two sentences that introduce the article"><?= e($a['excerpt'] ?? '') ?></textarea>
-    </label>
-
-    <div class="editor-wrap">
-      <div id="editor" data-editor><?= $a['body'] ?? '' ?></div>
+    <div class="lang-tabs" role="tablist" data-lang-tabs>
+      <button type="button" class="lang-tab is-active" role="tab" data-tab="en">English</button>
+      <button type="button" class="lang-tab" role="tab" data-tab="ar" lang="ar">العربية <small><?= !empty($a['title_ar']) ? '✓' : '(optional)' ?></small></button>
     </div>
-    <input type="hidden" name="body" data-editor-input>
+
+    <div class="lang-pane" data-pane="en">
+      <input class="title-input" name="title" placeholder="Article title" value="<?= e($a['title'] ?? '') ?>" autofocus>
+      <label class="f f--inline"><span>Short summary (shown on article cards)</span>
+        <textarea name="excerpt" rows="2" maxlength="500" placeholder="One or two sentences that introduce the article"><?= e($a['excerpt'] ?? '') ?></textarea>
+      </label>
+      <div class="editor-wrap">
+        <div data-editor data-input="body" data-placeholder="Start writing your article…"><?= $a['body'] ?? '' ?></div>
+      </div>
+      <input type="hidden" name="body" data-editor-input="body">
+    </div>
+
+    <div class="lang-pane" data-pane="ar" hidden dir="rtl" lang="ar">
+      <p class="hint hint--box" dir="ltr" lang="en">Arabic version, shown on the Arabic site (<code>/ar/…</code>). Optional: if you leave it empty, Arabic visitors see the English version.</p>
+      <input class="title-input" name="title_ar" placeholder="عنوان المقالة" value="<?= e($a['title_ar'] ?? '') ?>">
+      <label class="f f--inline"><span>ملخص قصير (يظهر في بطاقات المقالات)</span>
+        <textarea name="excerpt_ar" rows="2" maxlength="500" placeholder="جملة أو جملتان تعرّفان بالمقالة"><?= e($a['excerpt_ar'] ?? '') ?></textarea>
+      </label>
+      <div class="editor-wrap editor-wrap--rtl">
+        <div data-editor data-input="body_ar" data-rtl="1" data-placeholder="ابدأ كتابة المقالة…"><?= $a['body_ar'] ?? '' ?></div>
+      </div>
+      <input type="hidden" name="body_ar" data-editor-input="body_ar">
+    </div>
     <p class="hint">Tip: use the <strong>H2 / H3</strong> buttons for headings, the quote button for highlighted quotes, and the image button to add photos inside the article.</p>
   </div>
 
@@ -60,6 +78,8 @@ $pub = !empty($a['published_at']) ? date('Y-m-d\TH:i', strtotime($a['published_a
       <label class="f"><span>Web address</span><input name="slug" value="<?= e($a['slug'] ?? '') ?>" placeholder="auto-generated-from-title"></label>
       <label class="f"><span>Search title</span><input name="meta_title" value="<?= e($a['meta_title'] ?? '') ?>" maxlength="255"></label>
       <label class="f"><span>Search description</span><textarea name="meta_description" rows="3" maxlength="320"><?= e($a['meta_description'] ?? '') ?></textarea></label>
+      <label class="f"><span>Search title (Arabic)</span><input name="meta_title_ar" value="<?= e($a['meta_title_ar'] ?? '') ?>" maxlength="255" dir="rtl"></label>
+      <label class="f"><span>Search description (Arabic)</span><textarea name="meta_description_ar" rows="3" maxlength="320" dir="rtl"><?= e($a['meta_description_ar'] ?? '') ?></textarea></label>
     </details>
   </aside>
 </form>

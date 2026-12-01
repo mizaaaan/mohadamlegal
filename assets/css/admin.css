@@ -219,3 +219,23 @@ details.panel[open] > summary { margin-bottom: 16px; }
 .portrait-field__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sticky-save { position: sticky; bottom: 16px; z-index: 5; display: flex; justify-content: flex-end; margin: -4px 0 28px; }
 .sticky-save .abtn { box-shadow: 0 10px 30px rgba(0,0,0,.18); height: 48px; padding: 0 28px; }
+
+.sample-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--gold-soft); border-color: #e6d3ad; }
+.sample-panel h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin-bottom: 4px; }
+.sample-panel p { margin: 0; color: #5b5f68; max-width: 640px; }
+.sample-panel form { margin: 0; }
+
+/* Bilingual editing */
+.lang-tabs { display: inline-flex; gap: 4px; background: #ebe5da; padding: 4px; border-radius: 10px; margin-bottom: 18px; }
+.lang-tab { border: 0; background: none; padding: 8px 18px; border-radius: 7px; font-size: 14px; color: var(--muted); }
+.lang-tab small { font-size: 11px; color: var(--muted); }
+.lang-tab.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.lang-tab[lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--sans); }
+[lang="ar"], [lang="ar"] input, [lang="ar"] textarea { font-family: "IBM Plex Sans Arabic", var(--sans); }
+[lang="ar"] .title-input { font-family: "Amiri", var(--serif); }
+.editor-wrap--rtl .ql-editor { text-align: right; font-family: "IBM Plex Sans Arabic", var(--sans); }
+.editor-wrap--rtl .ql-editor h2, .editor-wrap--rtl .ql-editor h3 { font-family: "Amiri", var(--serif); }
+.editor-wrap--rtl .ql-editor blockquote { border-left: 0; border-right: 3px solid var(--gold); padding-left: 0; padding-right: 18px; font-style: normal; }
+.editor-wrap--rtl .ql-editor.ql-blank::before { left: auto; right: 32px; }
+.hint--box { background: var(--gold-soft); border: 1px solid #e6d3ad; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; color: #5b5f68; }
+.photo__caption--ar { font-family: "IBM Plex Sans Arabic", var(--sans); }

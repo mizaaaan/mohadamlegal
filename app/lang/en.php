@@ -1,0 +1,148 @@
+<?php
+/** English interface text. Keys must match app/lang/ar.php */
+return [
+    // Navigation & layout
+    'nav.home' => 'Home', 'nav.about' => 'About', 'nav.practice' => 'Practice', 'nav.articles' => 'Articles',
+    'nav.gallery' => 'Gallery', 'nav.contact' => 'Contact',
+    'nav.consultation' => 'Consultation', 'nav.menu' => 'Menu', 'nav.close' => 'Close',
+    'role' => 'Sports Lawyer',
+    'skip' => 'Skip to content',
+    'lang.switch' => 'العربية', 'lang.switch_label' => 'Read this page in Arabic',
+    'footer.cta_eyebrow' => 'Let’s work together', 'footer.cta' => 'Start a conversation',
+    'footer.office' => 'Office', 'footer.contact' => 'Contact', 'footer.explore' => 'Explore', 'footer.follow' => 'Follow',
+    'footer.soon' => 'Coming soon', 'footer.rights' => 'All rights reserved.',
+    'footer.disclaimer' => 'The content of this website is for general information and does not constitute legal advice.',
+    'footer.top' => 'Back to top ↑',
+    'cursor.read' => 'Read', 'cursor.view' => 'View', 'cursor.explore' => 'Explore', 'cursor.open' => 'Open', 'cursor.contact' => 'Contact',
+
+    // Home
+    'home.lead' => 'Legal Advisor to a professional sports club in Qatar. Trusted counsel on contracts, transfers, arbitration and governance — where the law meets the game.',
+    'home.cta' => 'Book a consultation', 'home.cta2' => 'Areas of practice', 'home.scroll' => 'Scroll',
+    'home.badge' => 'SPORTS LAW · ARBITRATION · GOVERNANCE · DOHA · ',
+    'home.intro' => 'Introduction',
+    'home.statement' => 'Sport is played on the field, but careers, clubs and legacies are secured by the law. I help athletes, clubs and federations navigate that law with clarity, discretion and conviction.',
+    'home.more_about' => 'More about me',
+    'stats.years' => 'Years of practice', 'stats.cases' => 'Matters handled', 'stats.clubs' => 'Clubs & federations advised', 'stats.countries' => 'Jurisdictions',
+    'home.practice_eyebrow' => 'Areas of practice', 'home.practice_title' => 'Counsel across<br><em>every stage</em> of the game',
+    'home.view_all_areas' => 'View all areas',
+    'marquee' => ['Contracts', 'Arbitration', 'Governance', 'Integrity', 'Transfers', 'Image Rights'],
+    'home.philosophy' => 'Philosophy',
+    'home.quote' => '“The best legal strategy in sport is the one that keeps the focus on the game.”',
+    'pillars' => [
+        ['Discretion', 'Every matter handled with absolute confidentiality.'],
+        ['Precision', 'Deep command of FIFA, CAS and national regulations.'],
+        ['Conviction', 'Clear advice and determined representation.'],
+    ],
+    'pillar_nums' => ['I.', 'II.', 'III.'],
+    'home.insights' => 'Insights', 'home.latest' => 'Latest <em>articles</em>', 'home.all_articles' => 'All articles',
+    'home.gallery' => 'Gallery', 'home.moments' => 'Moments <em>&amp; milestones</em>', 'home.view_gallery' => 'View gallery',
+
+    // Articles
+    'articles.eyebrow' => 'Articles', 'articles.title' => 'Insights on <em>sports law</em>',
+    'articles.lead' => 'Commentary, analysis and practical guidance on the legal issues shaping modern sport.',
+    'articles.all' => 'All', 'articles.search' => 'Search articles', 'articles.latest' => 'Latest',
+    'articles.read' => 'Read article', 'articles.min' => '{n} min read',
+    'articles.empty_title' => 'Insights are <em>on their way</em>',
+    'articles.empty_text' => 'Commentary and analysis on sports law will be published here soon.',
+    'articles.nomatch_title' => 'No articles match <em>your search</em>',
+    'articles.nomatch_text' => 'Try a different search term or category.',
+    'articles.view_all' => 'View all articles', 'articles.get_in_touch' => 'Get in touch',
+    'article.back' => '← All articles', 'article.share' => 'Share', 'article.written_by' => 'Written by',
+    'article.author_note' => 'For advice on a specific matter, please get in touch.',
+    'article.continue' => 'Continue <em>reading</em>', 'article.draft' => 'Draft preview — this article is not public yet.',
+    'article.only_en' => 'This article is currently available in English only.',
+    'article.copy' => 'Copy link',
+
+    // Gallery
+    'gallery.eyebrow' => 'Gallery', 'gallery.title' => 'Moments, milestones<br><em>&amp; recognition</em>',
+    'gallery.lead' => 'Conferences, ceremonies, awards and moments from a career in sport.',
+    'gallery.all' => 'All', 'gallery.empty_title' => 'The gallery is <em>being curated</em>',
+    'gallery.empty_text' => 'Photos from conferences, ceremonies and awards will appear here soon.',
+    'gallery.about_link' => 'About Mohammad',
+    'lb.close' => 'Close', 'lb.prev' => 'Previous photo', 'lb.next' => 'Next photo', 'lb.label' => 'Photo viewer', 'lb.open' => 'Open photo',
+
+    // Contact
+    'contact.eyebrow' => 'Contact', 'contact.title' => 'Let’s discuss<br><em>your matter</em>',
+    'contact.lead' => 'All enquiries are treated in strict confidence. Expect a reply within one business day.',
+    'contact.email' => 'Email', 'contact.phone' => 'Phone', 'contact.whatsapp' => 'WhatsApp', 'contact.wa_link' => 'Message on WhatsApp',
+    'contact.office' => 'Office', 'contact.map' => 'Office location map',
+    'form.name' => 'Full name *', 'form.email' => 'Email *', 'form.phone' => 'Phone', 'form.subject' => 'Subject',
+    'form.message' => 'How can I help? *', 'form.send' => 'Send message',
+    'form.note' => 'By sending this form you agree to be contacted regarding your enquiry. Sending a message does not create a lawyer–client relationship.',
+    'form.subjects' => ['General enquiry', 'Player contract', 'Transfer', 'Dispute / arbitration', 'Club governance', 'Sponsorship & image rights', 'Media / speaking'],
+    'form.thanks' => 'Thank you.', 'form.thanks_text' => 'Your message has been received. You will hear back shortly.', 'form.back_home' => 'Back to home',
+    'err.name' => 'Please enter your name.', 'err.email' => 'Please enter a valid email address.',
+    'err.message' => 'Please write a short message (at least 10 characters).', 'err.long' => 'This field is too long.',
+    'err.rate' => 'You have sent several messages recently. Please try again later.',
+
+    // 404
+    '404.title' => 'Page not found', '404.eyebrow' => 'Error 404', '404.heading' => 'This page is <em>offside</em>',
+    '404.lead' => 'The page you are looking for has moved or no longer exists.', '404.home' => 'Return home',
+
+    // Practice page
+    'practice.eyebrow' => 'Areas of practice', 'practice.title' => 'Legal expertise for<br>the <em>business of sport</em>',
+    'practice.lead' => 'Focused, specialist advice for clubs, athletes, federations, agents and commercial partners — in Qatar and internationally.',
+    'practice.who' => 'Who I represent', 'practice.who_title' => 'Trusted by those <em>who shape</em> the game',
+    'clients' => ['Professional clubs', 'Athletes', 'Federations', 'Agents & intermediaries', 'Sponsors & brands', 'Event organisers'],
+    'practice.how' => 'How we work', 'practice.how_title' => 'A clear process,<br><em>from first call to resolution</em>',
+    'steps' => [
+        ['Consultation', 'A confidential conversation to understand your situation and objectives.'],
+        ['Assessment', 'Review of contracts, regulations and evidence to identify risks and options.'],
+        ['Strategy', 'A clear, written plan of action with realistic outcomes and timelines.'],
+        ['Resolution', 'Negotiation, drafting or representation — until the matter is closed.'],
+    ],
+    'areas' => [
+        'contracts' => ['Player Contracts & Transfers', 'Drafting, negotiating and reviewing employment contracts, loans and international transfers.',
+            'From first professional contracts to high-value international transfers, every clause shapes a career. Advice covers contract drafting and negotiation, loan agreements, sell-on and buy-back clauses, release clauses, training compensation and solidarity mechanisms under FIFA regulations.',
+            ['Employment contracts', 'International transfers & loans', 'Training compensation', 'Agent & intermediary agreements']],
+        'arbitration' => ['Sports Arbitration & Litigation', 'Representation before CAS, FIFA tribunals and national sports dispute bodies.',
+            'When disputes arise, clients need clear strategy and strong representation. Experience includes proceedings before the Court of Arbitration for Sport (CAS), the FIFA Football Tribunal, and national arbitration and disciplinary bodies.',
+            ['CAS appeals', 'FIFA Football Tribunal', 'Contractual disputes', 'Enforcement of awards']],
+        'governance' => ['Club Governance & Compliance', 'Statutes, regulations and compliance frameworks for clubs and federations.',
+            'Well-governed clubs perform better on and off the pitch. Advice covers club statutes and internal regulations, licensing requirements, financial regulations, safeguarding policies and board-level decision making.',
+            ['Club licensing', 'Statutes & regulations', 'Financial compliance', 'Safeguarding policies']],
+        'commercial' => ['Sponsorship & Image Rights', 'Commercial agreements that protect and grow athletes’ and clubs’ brands.',
+            'Commercial value is built on well-structured agreements. Work includes sponsorship and endorsement contracts, image rights structures, media and broadcasting rights, and brand protection for athletes and clubs.',
+            ['Sponsorship agreements', 'Image rights', 'Media & broadcasting', 'Brand protection']],
+        'disciplinary' => ['Disciplinary & Anti-Doping', 'Defence and advice in disciplinary, integrity and anti-doping matters.',
+            'Disciplinary and anti-doping proceedings can define a career. Support includes advice on WADA Code obligations, representation in disciplinary hearings, match-integrity matters and appeals.',
+            ['Anti-doping proceedings', 'Disciplinary hearings', 'Match integrity', 'Appeals']],
+        'advisory' => ['Strategic Legal Advisory', 'Day-to-day counsel for clubs, executives, athletes and sports organisations.',
+            'As legal advisor to a professional sports club in Qatar, Mohammad provides ongoing strategic counsel — anticipating risk, structuring decisions and keeping the organisation aligned with national and international sporting law.',
+            ['Board advisory', 'Risk management', 'Regulatory updates', 'Event & tournament law']],
+    ],
+
+    // About page
+    'about.eyebrow' => 'About', 'about.title' => 'Advocate for the <em>game</em>,<br>counsel to those who play&nbsp;it',
+    'about.lead_bio' => '{name} is a sports lawyer and the Legal Advisor to a professional sports club in Qatar, where he guides the club through the legal complexities of modern professional sport.',
+    'about.bio' => [
+        'His practice sits at the intersection of law, business and sport. He advises on player employment contracts and international transfers, represents clients in disputes before sports tribunals, and helps organisations build governance frameworks that stand up to scrutiny.',
+        'Known for his discretion and calm judgement, Mohammad combines a deep command of FIFA and international sports regulations with an understanding of what athletes and clubs need to succeed: certainty, protection and the freedom to focus on performance.',
+    ],
+    'about.sample' => 'This biography is sample text — it can be edited to reflect his exact career history.',
+    'about.career' => 'Career', 'about.career_title' => 'A path built <em>on the field</em><br>and in the courtroom',
+    'timeline' => [
+        ['Present', 'Legal Advisor — Professional Sports Club, Qatar', 'Leading legal strategy for the club: player contracts, transfers, regulatory compliance and dispute resolution at national and international level.'],
+        ['2019', 'Sports Law Practice', 'Advised athletes, agents and clubs across the Gulf region on employment, commercial and disciplinary matters.'],
+        ['2016', 'Specialisation in International Sports Law', 'Advanced study of FIFA regulations, CAS jurisprudence and the governance of international sport.'],
+        ['2013', 'Admitted to Practice', 'Began legal career in litigation and commercial law, building the foundation for a dedicated sports practice.'],
+    ],
+    'about.credentials' => 'Credentials', 'about.credentials_title' => 'Education <em>&amp;</em> admissions',
+    'credentials' => [
+        ['Bachelor of Laws (LL.B.)', 'Faculty of Law'],
+        ['Master of Laws — International Sports Law', 'Postgraduate studies'],
+        ['Licensed Attorney', 'Bar admission'],
+        ['Member, Sports Law Associations', 'Professional memberships'],
+    ],
+    'about.languages' => 'Languages', 'about.language_list' => 'Arabic <i>·</i> English',
+    'about.expect' => 'What clients can expect',
+    'values' => [
+        ['Clarity', 'Complex regulation explained in plain language, with practical recommendations.'],
+        ['Availability', 'Sport does not wait. Neither does good counsel — especially in transfer windows.'],
+        ['Confidentiality', 'Sensitive negotiations and disputes handled with complete discretion.'],
+        ['Global perspective', 'Local insight in Qatar, combined with international regulatory expertise.'],
+    ],
+
+    // Album / category names (translated in Arabic only)
+    'terms' => [],
+];

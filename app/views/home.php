@@ -1,11 +1,11 @@
 <?php
-$name = setting('site_name', 'Mohammad Adam');
+$name = sl('site_name', 'Mohammad Adam');
 $parts = preg_split('/\s+/', $name, 2);
 $stats = [
-    ['value' => setting('years', '10'), 'suffix' => '+', 'label' => 'Years of practice'],
-    ['value' => setting('cases', '150'), 'suffix' => '+', 'label' => 'Matters handled'],
-    ['value' => setting('clubs', '25'), 'suffix' => '', 'label' => 'Clubs & federations advised'],
-    ['value' => setting('countries', '12'), 'suffix' => '', 'label' => 'Jurisdictions'],
+    ['value' => setting('years', '10'), 'suffix' => '+', 'label' => t('stats.years')],
+    ['value' => setting('cases', '150'), 'suffix' => '+', 'label' => t('stats.cases')],
+    ['value' => setting('clubs', '25'), 'suffix' => '', 'label' => t('stats.clubs')],
+    ['value' => setting('countries', '12'), 'suffix' => '', 'label' => t('stats.countries')],
 ];
 ?>
 <!-- ============ HERO ============ -->
@@ -29,7 +29,7 @@ $stats = [
   <div class="container hero__inner">
     <div class="hero__content">
       <p class="eyebrow hero__eyebrow" data-hero-fade>
-        <span class="eyebrow__line"></span> <?= e(setting('site_title', 'Sports Lawyer & Legal Advisor')) ?>
+        <span class="eyebrow__line"></span> <?= e(sl('site_title', 'Sports Lawyer & Legal Advisor')) ?>
       </p>
       <h1 class="hero__title" aria-label="<?= e($name) ?>">
         <span class="hero__line"><span class="hero__word" data-hero-word><?= e($parts[0]) ?></span></span>
@@ -38,11 +38,11 @@ $stats = [
         <?php endif; ?>
       </h1>
       <p class="hero__lead" data-hero-fade>
-        Legal Advisor to a professional sports club in Qatar. Trusted counsel on contracts, transfers, arbitration and governance — where the law meets the game.
+        <?= e(t('home.lead')) ?>
       </p>
       <div class="hero__actions" data-hero-fade>
-        <a class="btn btn--gold" href="<?= url('contact') ?>" data-magnetic><span>Book a consultation</span></a>
-        <a class="btn btn--ghost" href="<?= url('practice-areas') ?>" data-magnetic><span>Areas of practice</span> <i aria-hidden="true">→</i></a>
+        <a class="btn btn--gold" href="<?= lurl('contact') ?>" data-magnetic><span><?= e(t('home.cta')) ?></span></a>
+        <a class="btn btn--ghost" href="<?= lurl('practice-areas') ?>" data-magnetic><span><?= e(t('home.cta2')) ?></span> <i aria-hidden="true">→</i></a>
       </div>
     </div>
 
@@ -55,17 +55,17 @@ $stats = [
         <span class="frame-corner frame-corner--br"></span>
       </figure>
       <div class="hero__badge" data-hero-fade>
-        <svg class="hero__badge-text" viewBox="0 0 200 200" aria-hidden="true">
+        <svg class="hero__badge-text" viewBox="0 0 200 200" aria-hidden="true" dir="ltr">
           <defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <text><textPath href="#badge-circle">SPORTS LAW · ARBITRATION · GOVERNANCE · DOHA · </textPath></text>
+          <text><textPath href="#badge-circle"><?= e(t('home.badge')) ?></textPath></text>
         </svg>
-        <span class="hero__badge-core">QA</span>
+        <span class="hero__badge-core"><?= is_rtl() ? 'قطر' : 'QA' ?></span>
       </div>
     </div>
   </div>
 
   <div class="hero__scroll" data-hero-fade>
-    <span>Scroll</span>
+    <span><?= e(t('home.scroll')) ?></span>
     <i class="hero__scroll-line"></i>
   </div>
 </section>
@@ -74,13 +74,10 @@ $stats = [
 <section class="section intro">
   <div class="container">
     <div class="intro__grid">
-      <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> Introduction</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> <?= e(t('home.intro')) ?></p>
       <div>
-        <p class="intro__statement" data-words>
-          Sport is played on the field, but careers, clubs and legacies are secured by the law.
-          I help athletes, clubs and federations navigate that law with clarity, discretion and conviction.
-        </p>
-        <a class="link-arrow" href="<?= url('about') ?>" data-reveal>More about me <i aria-hidden="true">→</i></a>
+        <p class="intro__statement" data-words><?= e(t('home.statement')) ?></p>
+        <a class="link-arrow" href="<?= lurl('about') ?>" data-reveal><?= e(t('home.more_about')) ?> <i aria-hidden="true">→</i></a>
       </div>
     </div>
 
@@ -100,14 +97,14 @@ $stats = [
   <div class="hscroll__pin">
     <div class="container hscroll__head">
       <div>
-        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> Areas of practice</p>
-        <h2 class="h2" data-split>Counsel across<br><em>every stage</em> of the game</h2>
+        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> <?= e(t('home.practice_eyebrow')) ?></p>
+        <h2 class="h2" data-split><?= t('home.practice_title') ?></h2>
       </div>
-      <a class="btn btn--outline" href="<?= url('practice-areas') ?>" data-magnetic data-reveal><span>View all areas</span></a>
+      <a class="btn btn--outline" href="<?= lurl('practice-areas') ?>" data-magnetic data-reveal><span><?= e(t('home.view_all_areas')) ?></span></a>
     </div>
     <div class="hscroll__track" data-hscroll-track>
       <?php foreach ($areas as $i => $area): ?>
-        <a class="practice-card" href="<?= url('practice-areas') ?>#<?= e($area['slug']) ?>" data-cursor="Explore">
+        <a class="practice-card" href="<?= lurl('practice-areas') ?>#<?= e($area['slug']) ?>" data-cursor="<?= e(t('cursor.explore')) ?>">
           <span class="practice-card__num"><?= sprintf('%02d', $i + 1) ?></span>
           <span class="practice-card__icon" aria-hidden="true"><?php require APP . '/views/partials/icon-' . $area['slug'] . '.php'; ?></span>
           <h3 class="practice-card__title"><?= e($area['title']) ?></h3>
@@ -125,7 +122,7 @@ $stats = [
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track" data-marquee>
     <?php for ($r = 0; $r < 2; $r++): ?>
-      <span>Contracts</span><i>✦</i><span class="italic">Arbitration</span><i>✦</i><span>Governance</span><i>✦</i><span class="italic">Integrity</span><i>✦</i><span>Transfers</span><i>✦</i><span class="italic">Image Rights</span><i>✦</i>
+      <?php foreach (t('marquee') as $mi => $word): ?><span<?= $mi % 2 ? ' class="italic"' : '' ?>><?= e($word) ?></span><i>✦</i><?php endforeach; ?>
     <?php endfor; ?>
   </div>
 </div>
@@ -149,14 +146,14 @@ $stats = [
       </div>
     </div>
     <div class="philosophy__content">
-      <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> Philosophy</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> <?= e(t('home.philosophy')) ?></p>
       <blockquote class="philosophy__quote" data-split>
-        “The best legal strategy in sport is the one that keeps the focus on the game.”
+        <?= e(t('home.quote')) ?>
       </blockquote>
       <div class="philosophy__pillars" data-stagger>
-        <div class="pillar"><span class="pillar__num">I.</span><h3>Discretion</h3><p>Every matter handled with absolute confidentiality.</p></div>
-        <div class="pillar"><span class="pillar__num">II.</span><h3>Precision</h3><p>Deep command of FIFA, CAS and national regulations.</p></div>
-        <div class="pillar"><span class="pillar__num">III.</span><h3>Conviction</h3><p>Clear advice and determined representation.</p></div>
+        <?php foreach (t('pillars') as $pi => [$ph, $pt]): ?>
+          <div class="pillar"><span class="pillar__num"><?= e(t('pillar_nums')[$pi]) ?></span><h3><?= e($ph) ?></h3><p><?= e($pt) ?></p></div>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>
@@ -168,10 +165,10 @@ $stats = [
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> Insights</p>
-        <h2 class="h2" data-split>Latest <em>articles</em></h2>
+        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> <?= e(t('home.insights')) ?></p>
+        <h2 class="h2" data-split><?= t('home.latest') ?></h2>
       </div>
-      <a class="link-arrow" href="<?= url('articles') ?>" data-reveal>All articles <i aria-hidden="true">→</i></a>
+      <a class="link-arrow" href="<?= lurl('articles') ?>" data-reveal><?= e(t('home.all_articles')) ?> <i aria-hidden="true">→</i></a>
     </div>
     <div class="articles-grid">
       <?php foreach ($articles as $a) { require APP . '/views/partials/article-card.php'; } ?>
@@ -186,18 +183,18 @@ $stats = [
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> Gallery</p>
-        <h2 class="h2" data-split>Moments <em>&amp; milestones</em></h2>
+        <p class="eyebrow" data-reveal><span class="eyebrow__line"></span> <?= e(t('home.gallery')) ?></p>
+        <h2 class="h2" data-split><?= t('home.moments') ?></h2>
       </div>
-      <a class="link-arrow" href="<?= url('gallery') ?>" data-reveal>View gallery <i aria-hidden="true">→</i></a>
+      <a class="link-arrow" href="<?= lurl('gallery') ?>" data-reveal><?= e(t('home.view_gallery')) ?> <i aria-hidden="true">→</i></a>
     </div>
     <div class="teaser-grid">
       <?php foreach ($gallery as $i => $g): ?>
-        <a class="teaser-item teaser-item--<?= $i + 1 ?>" href="<?= url('gallery') ?>" data-cursor="View">
+        <a class="teaser-item teaser-item--<?= $i + 1 ?>" href="<?= lurl('gallery') ?>" data-cursor="<?= e(t('cursor.view')) ?>">
           <div class="teaser-item__media img-reveal" data-reveal-img>
-            <img src="<?= e($g['thumb'] ?: $g['file']) ?>" alt="<?= e($g['caption'] ?? '') ?>" loading="lazy" decoding="async" data-parallax-img>
+            <img src="<?= e($g['thumb'] ?: $g['file']) ?>" alt="<?= e(tr($g, 'caption')) ?>" loading="lazy" decoding="async" data-parallax-img>
           </div>
-          <?php if (!empty($g['caption'])): ?><span class="teaser-item__caption"><?= e($g['caption']) ?></span><?php endif; ?>
+          <?php if (tr($g, 'caption') !== ''): ?><span class="teaser-item__caption"><?= e(tr($g, 'caption')) ?></span><?php endif; ?>
         </a>
       <?php endforeach; ?>
     </div>

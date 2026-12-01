@@ -38,6 +38,7 @@ require APP . '/auth.php';
 require APP . '/sanitize.php';
 require APP . '/images.php';
 require APP . '/schema.php';
+require APP . '/i18n.php';
 
 // Session (secure cookie settings)
 $https = (($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off')

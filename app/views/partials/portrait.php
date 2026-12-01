@@ -1,7 +1,7 @@
 <?php
 /** Portrait image from Settings, or an elegant monogram placeholder */
 $portrait = setting('portrait');
-$alt = $alt ?? setting('site_name');
+$alt = $alt ?? sl('site_name');
 ?>
 <?php if ($portrait): ?>
   <img src="<?= e($portrait) ?>" alt="<?= e($alt) ?>" loading="<?= e($loading ?? 'eager') ?>" decoding="async">

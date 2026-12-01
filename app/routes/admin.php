@@ -36,6 +36,9 @@ function admin_dispatch(string $path): void
         case $path === '/admin':
             admin_dashboard();
             return;
+        case $path === '/admin/sample-content':
+            admin_sample_content();
+            return;
         case $path === '/admin/articles':
             admin_articles();
             return;
@@ -88,6 +91,7 @@ function admin_setup(): void
     if (!schema_installed()) {
         install_schema();
     }
+    migrate_schema();
     if (q_value('SELECT COUNT(*) FROM users')) {
         redirect(url('admin/login'));
     }
@@ -167,6 +171,22 @@ function admin_dashboard(): void
     ]);
 }
 
+/** Adds sample articles and/or photos, only where none exist yet */
+function admin_sample_content(): void
+{
+    if (!is_post()) {
+        abort(405);
+    }
+    verify_csrf();
+    $noArticles = !(int) q_value('SELECT COUNT(*) FROM articles');
+    $noPhotos = !(int) q_value('SELECT COUNT(*) FROM gallery');
+    if ($noArticles || $noPhotos) {
+        seed_demo_content($noArticles, $noPhotos);
+        flash('success', 'Sample content added. Replace or delete it whenever you are ready.');
+    }
+    redirect(url('admin'));
+}
+
 /* ------------------------------------------------------------------ */
 /*  Articles                                                           */
 /* ------------------------------------------------------------------ */
@@ -205,13 +225,34 @@ function admin_article_form(?int $id): void
             'meta_title'       => trim((string) ($_POST['meta_title'] ?? '')),
             'meta_description' => trim((string) ($_POST['meta_description'] ?? '')),
             'published_at'     => trim((string) ($_POST['published_at'] ?? '')),
+            // Arabic version (optional)
+            'title_ar'            => trim((string) ($_POST['title_ar'] ?? '')),
+            'excerpt_ar'          => trim((string) ($_POST['excerpt_ar'] ?? '')),
+            'body_ar'             => sanitize_html((string) ($_POST['body_ar'] ?? '')),
+            'meta_title_ar'       => trim((string) ($_POST['meta_title_ar'] ?? '')),
+            'meta_description_ar' => trim((string) ($_POST['meta_description_ar'] ?? '')),
         ];
 
-        if ($data['title'] === '') {
-            $errors[] = 'Please add a title.';
+        $hasBody = fn (string $html) => trim(strip_tags($html, '<img>')) !== '';
+        if (!$hasBody($data['body_ar'])) {
+            $data['body_ar'] = '';
         }
-        if (trim(strip_tags($data['body'], '<img>')) === '') {
+        if ($data['title'] === '' && $data['title_ar'] === '') {
+            $errors[] = 'Please add a title (in English, Arabic or both).';
+        }
+        if (!$hasBody($data['body']) && !$hasBody($data['body_ar'])) {
             $errors[] = 'The article body is empty.';
+        }
+        if ($data['title_ar'] !== '' && !$hasBody($data['body_ar'])) {
+            $errors[] = 'The Arabic version has a title but no text. Write the Arabic text or clear the Arabic title.';
+        }
+        // Arabic-only article: the English columns fall back to the Arabic text
+        if ($data['title'] === '' && $data['title_ar'] !== '') {
+            $data['title'] = $data['title_ar'];
+        }
+        if (!$hasBody($data['body']) && $hasBody($data['body_ar'])) {
+            $data['body'] = $data['body_ar'];
+            $data['excerpt'] = $data['excerpt'] ?: $data['excerpt_ar'];
         }
 
         $data['slug'] = slugify($data['slug'] !== '' ? $data['slug'] : $data['title']);
@@ -246,13 +287,15 @@ function admin_article_form(?int $id): void
                 $data['category'] ?: null, $data['status'], $data['featured'],
                 mb_substr($data['meta_title'], 0, 255) ?: null, mb_substr($data['meta_description'], 0, 320) ?: null,
                 $data['published_at'], now(),
+                mb_substr($data['title_ar'], 0, 255) ?: null, mb_substr($data['excerpt_ar'], 0, 500) ?: null, $data['body_ar'] ?: null,
+                mb_substr($data['meta_title_ar'], 0, 255) ?: null, mb_substr($data['meta_description_ar'], 0, 320) ?: null,
             ];
             if ($article) {
-                q('UPDATE articles SET title=?, slug=?, excerpt=?, body=?, cover=?, category=?, status=?, featured=?, meta_title=?, meta_description=?, published_at=?, updated_at=? WHERE id=?',
+                q('UPDATE articles SET title=?, slug=?, excerpt=?, body=?, cover=?, category=?, status=?, featured=?, meta_title=?, meta_description=?, published_at=?, updated_at=?, title_ar=?, excerpt_ar=?, body_ar=?, meta_title_ar=?, meta_description_ar=? WHERE id=?',
                     [...$values, $article['id']]);
                 $savedId = (int) $article['id'];
             } else {
-                q('INSERT INTO articles (title, slug, excerpt, body, cover, category, status, featured, meta_title, meta_description, published_at, updated_at, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                q('INSERT INTO articles (title, slug, excerpt, body, cover, category, status, featured, meta_title, meta_description, published_at, updated_at, title_ar, excerpt_ar, body_ar, meta_title_ar, meta_description_ar, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                     [...$values, now()]);
                 $savedId = (int) db()->lastInsertId();
             }
@@ -373,8 +416,9 @@ function admin_gallery_update(int $id): void
         abort(405);
     }
     verify_csrf();
-    q('UPDATE gallery SET caption = ?, album = ? WHERE id = ?', [
+    q('UPDATE gallery SET caption = ?, caption_ar = ?, album = ? WHERE id = ?', [
         mb_substr(trim((string) ($_POST['caption'] ?? '')), 0, 255) ?: null,
+        mb_substr(trim((string) ($_POST['caption_ar'] ?? '')), 0, 255) ?: null,
         mb_substr(trim((string) ($_POST['album'] ?? '')), 0, 80) ?: null,
         $id,
     ]);
@@ -454,7 +498,8 @@ function admin_settings(): void
 
         if ($section === 'site') {
             $keys = ['site_name', 'site_title', 'tagline', 'meta_description', 'email', 'phone', 'whatsapp', 'address',
-                     'office_hours', 'linkedin', 'instagram', 'x', 'notify_email', 'years', 'cases', 'clubs', 'countries'];
+                     'office_hours', 'linkedin', 'instagram', 'x', 'notify_email', 'years', 'cases', 'clubs', 'countries',
+                     'site_name_ar', 'site_title_ar', 'tagline_ar', 'meta_description_ar', 'address_ar', 'office_hours_ar'];
             foreach ($keys as $k) {
                 save_setting($k, mb_substr(trim((string) ($_POST[$k] ?? '')), 0, 1000));
             }

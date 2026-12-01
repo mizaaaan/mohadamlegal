@@ -14,6 +14,16 @@ A luxury personal portfolio for **Mohammad Adam**, sports lawyer and legal advis
 | Contact | `/contact` |
 | **Admin dashboard** | `/admin` |
 
+## Languages
+
+The site is **bilingual**. English is at `/` and Arabic at `/ar/` (full right-to-left layout, Amiri and IBM Plex Sans Arabic fonts). A switcher in the header keeps visitors on the same page.
+
+- Interface text: `app/lang/en.php` and `app/lang/ar.php` (same keys in both)
+- Articles: the editor has **English | العربية** tabs. A missing Arabic version falls back to English with a short note, and vice versa.
+- Gallery: each photo has an English and an Arabic caption
+- Settings: Arabic name, title, address, hours and Google description
+- The database upgrades itself automatically when new columns are added (`migrate_schema()` in `app/schema.php`)
+
 ## Features
 
 - **Motion design:** first-visit preloader, page-transition curtain, word-by-word headline reveals, image wipe reveals, parallax, a pinned horizontal practice-area scroll, a scroll-reactive marquee, animated counters, a custom cursor and magnetic buttons (GSAP + ScrollTrigger + Lenis smooth scroll).

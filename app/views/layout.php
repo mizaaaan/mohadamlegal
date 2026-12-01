@@ -1,27 +1,32 @@
 <?php
 /** @var string $content */
-$siteName  = setting('site_name', 'Mohammad Adam');
-$siteTitle = setting('site_title', 'Sports Lawyer & Legal Advisor');
+$siteName  = sl('site_name', 'Mohammad Adam');
+$siteTitle = sl('site_title', 'Sports Lawyer & Legal Advisor');
 $fullTitle = !empty($pageTitle) ? $pageTitle . ' — ' . $siteName : $siteName . ' — ' . $siteTitle;
-$desc      = $metaDescription ?? setting('meta_description');
+$desc      = $metaDescription ?? sl('meta_description');
 $ogImg     = !empty($ogImage) ? full_url($ogImage) : full_url('assets/img/og-image.png');
 $current   = $GLOBALS['current_path'] ?? '/';
+$other     = lang() === 'ar' ? 'en' : 'ar';
 $nav = [
-    '/'               => 'Home',
-    '/about'          => 'About',
-    '/practice-areas' => 'Practice',
-    '/articles'       => 'Articles',
-    '/gallery'        => 'Gallery',
-    '/contact'        => 'Contact',
+    '/'               => t('nav.home'),
+    '/about'          => t('nav.about'),
+    '/practice-areas' => t('nav.practice'),
+    '/articles'       => t('nav.articles'),
+    '/gallery'        => t('nav.gallery'),
+    '/contact'        => t('nav.contact'),
 ];
+$phoneHref = preg_replace('/[^\d+]/', '', setting('phone'));
 ?><!doctype html>
-<html lang="en">
+<html lang="<?= lang() ?>" dir="<?= dir_attr() ?>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($fullTitle) ?></title>
   <meta name="description" content="<?= e($desc) ?>">
-  <link rel="canonical" href="<?= e(full_url(ltrim($current, '/'))) ?>">
+  <link rel="canonical" href="<?= e(full_lurl($current)) ?>">
+  <link rel="alternate" hreflang="en" href="<?= e(full_lurl($current, 'en')) ?>">
+  <link rel="alternate" hreflang="ar" href="<?= e(full_lurl($current, 'ar')) ?>">
+  <link rel="alternate" hreflang="x-default" href="<?= e(full_lurl($current, 'en')) ?>">
   <meta name="theme-color" content="#0B0D10">
   <?php if (config('noindex')): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 
@@ -29,14 +34,15 @@ $nav = [
   <meta property="og:title" content="<?= e($fullTitle) ?>">
   <meta property="og:description" content="<?= e($desc) ?>">
   <meta property="og:type" content="<?= e($ogType ?? 'website') ?>">
-  <meta property="og:url" content="<?= e(full_url(ltrim($current, '/'))) ?>">
+  <meta property="og:url" content="<?= e(full_lurl($current)) ?>">
   <meta property="og:image" content="<?= e($ogImg) ?>">
+  <meta property="og:locale" content="<?= lang() === 'ar' ? 'ar_QA' : 'en_US' ?>">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="<?= asset('img/favicon.svg') ?>" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600<?= is_rtl() ? '&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600' : '' ?>&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= asset('css/main.css') ?>">
 
   <script>
@@ -57,15 +63,15 @@ $nav = [
       '@type'    => 'Person',
       'name'     => $siteName,
       'jobTitle' => $siteTitle,
-      'url'      => full_url(),
+      'url'      => full_lurl('/'),
       'email'    => setting('email'),
       'address'  => ['@type' => 'PostalAddress', 'addressLocality' => 'Doha', 'addressCountry' => 'QA'],
       'sameAs'   => array_values(array_filter([setting('linkedin'), setting('instagram'), setting('x')])),
   ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
   </script>
 </head>
-<body class="<?= e($bodyClass ?? '') ?>">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="<?= e($bodyClass ?? '') ?> lang-<?= lang() ?>">
+  <a class="skip-link" href="#main"><?= e(t('skip')) ?></a>
 
   <!-- Preloader (first visit only) -->
   <div class="preloader" aria-hidden="true">
@@ -88,7 +94,7 @@ $nav = [
 
   <header class="site-header" data-header>
     <div class="container site-header__inner">
-      <a class="brand" href="<?= url('/') ?>" aria-label="<?= e($siteName) ?> — Home">
+      <a class="brand" href="<?= lurl('/') ?>" aria-label="<?= e($siteName) ?>">
         <span class="brand__mark">
           <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <circle cx="60" cy="60" r="56" stroke="currentColor" stroke-width="2"/>
@@ -97,24 +103,27 @@ $nav = [
         </span>
         <span class="brand__text">
           <span class="brand__name"><?= e($siteName) ?></span>
-          <span class="brand__role">Sports Lawyer</span>
+          <span class="brand__role"><?= e(t('role')) ?></span>
         </span>
       </a>
 
       <nav class="nav" aria-label="Main">
         <ul class="nav__list">
           <?php foreach ($nav as $href => $label): ?>
-            <li><a class="nav__link<?= active($href, $current) ?>" href="<?= url($href) ?>"><span data-text="<?= e($label) ?>"><?= e($label) ?></span></a></li>
+            <li><a class="nav__link<?= active($href, $current) ?>" href="<?= lurl($href) ?>"><span data-text="<?= e($label) ?>"><?= e($label) ?></span></a></li>
           <?php endforeach; ?>
         </ul>
       </nav>
 
-      <a class="btn btn--outline btn--sm header-cta" href="<?= url('contact') ?>" data-magnetic>
-        <span>Consultation</span>
+      <a class="lang-switch" href="<?= e(switch_lang_url($other)) ?>" hreflang="<?= $other ?>" lang="<?= $other ?>" title="<?= e(t('lang.switch_label')) ?>"><?= e(t('lang.switch')) ?></a>
+
+      <a class="btn btn--outline btn--sm header-cta" href="<?= lurl('contact') ?>" data-magnetic>
+        <span><?= e(t('nav.consultation')) ?></span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span class="menu-toggle__label">Menu</span>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle
+              data-label-open="<?= e(t('nav.menu')) ?>" data-label-close="<?= e(t('nav.close')) ?>">
+        <span class="menu-toggle__label"><?= e(t('nav.menu')) ?></span>
         <span class="menu-toggle__lines"><i></i><i></i></span>
       </button>
     </div>
@@ -127,15 +136,16 @@ $nav = [
       <ol class="menu__list">
         <?php $i = 1; foreach ($nav as $href => $label): ?>
           <li class="menu__item">
-            <a class="menu__link<?= active($href, $current) ?>" href="<?= url($href) ?>">
+            <a class="menu__link<?= active($href, $current) ?>" href="<?= lurl($href) ?>">
               <span class="menu__num">0<?= $i++ ?></span><span class="menu__label"><?= e($label) ?></span>
             </a>
           </li>
         <?php endforeach; ?>
       </ol>
       <div class="menu__foot">
+        <a class="menu__lang" href="<?= e(switch_lang_url($other)) ?>" hreflang="<?= $other ?>" lang="<?= $other ?>"><?= e(t('lang.switch')) ?></a>
         <a href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a>
-        <span><?= e(setting('address')) ?></span>
+        <span><?= e(sl('address')) ?></span>
       </div>
     </div>
   </div>
@@ -147,9 +157,9 @@ $nav = [
   <footer class="site-footer">
     <div class="container">
       <div class="footer-cta">
-        <p class="eyebrow" data-reveal>Let’s work together</p>
-        <a class="footer-cta__title" href="<?= url('contact') ?>" data-cursor="Contact">
-          <span class="split-line" data-split>Start a conversation</span>
+        <p class="eyebrow" data-reveal><?= e(t('footer.cta_eyebrow')) ?></p>
+        <a class="footer-cta__title" href="<?= lurl('contact') ?>" data-cursor="<?= e(t('cursor.contact')) ?>">
+          <span class="split-line" data-split><?= e(t('footer.cta')) ?></span>
           <span class="footer-cta__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M5 19L19 5M19 5H8M19 5v11" stroke="currentColor" stroke-width="1.2"/></svg>
           </span>
@@ -158,31 +168,31 @@ $nav = [
 
       <div class="footer-grid">
         <div class="footer-col" data-reveal>
-          <h3 class="footer-col__title">Office</h3>
-          <p><?= e(setting('address')) ?></p>
-          <p class="muted"><?= e(setting('office_hours')) ?></p>
+          <h3 class="footer-col__title"><?= e(t('footer.office')) ?></h3>
+          <p><?= e(sl('address')) ?></p>
+          <p class="muted"><?= e(sl('office_hours')) ?></p>
         </div>
         <div class="footer-col" data-reveal>
-          <h3 class="footer-col__title">Contact</h3>
+          <h3 class="footer-col__title"><?= e(t('footer.contact')) ?></h3>
           <p><a class="link-underline" href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a></p>
-          <p><a class="link-underline" href="tel:<?= e(preg_replace('/[^\d+]/', '', setting('phone'))) ?>"><?= e(setting('phone')) ?></a></p>
+          <p><a class="link-underline ltr-text" href="tel:<?= e($phoneHref) ?>" dir="ltr"><?= e(setting('phone')) ?></a></p>
         </div>
         <div class="footer-col" data-reveal>
-          <h3 class="footer-col__title">Explore</h3>
+          <h3 class="footer-col__title"><?= e(t('footer.explore')) ?></h3>
           <ul class="footer-links">
             <?php foreach ($nav as $href => $label): ?>
-              <li><a class="link-underline" href="<?= url($href) ?>"><?= e($label) ?></a></li>
+              <li><a class="link-underline" href="<?= lurl($href) ?>"><?= e($label) ?></a></li>
             <?php endforeach; ?>
           </ul>
         </div>
         <div class="footer-col" data-reveal>
-          <h3 class="footer-col__title">Follow</h3>
+          <h3 class="footer-col__title"><?= e(t('footer.follow')) ?></h3>
           <ul class="footer-links">
             <?php if (setting('linkedin')): ?><li><a class="link-underline" href="<?= e(setting('linkedin')) ?>" target="_blank" rel="noopener">LinkedIn</a></li><?php endif; ?>
             <?php if (setting('instagram')): ?><li><a class="link-underline" href="<?= e(setting('instagram')) ?>" target="_blank" rel="noopener">Instagram</a></li><?php endif; ?>
             <?php if (setting('x')): ?><li><a class="link-underline" href="<?= e(setting('x')) ?>" target="_blank" rel="noopener">X (Twitter)</a></li><?php endif; ?>
-            <?php if (setting('whatsapp')): ?><li><a class="link-underline" href="https://wa.me/<?= e(preg_replace('/\D/', '', setting('whatsapp'))) ?>" target="_blank" rel="noopener">WhatsApp</a></li><?php endif; ?>
-            <?php if (!setting('linkedin') && !setting('instagram') && !setting('x') && !setting('whatsapp')): ?><li class="muted">Coming soon</li><?php endif; ?>
+            <?php if (setting('whatsapp')): ?><li><a class="link-underline" href="https://wa.me/<?= e(preg_replace('/\D/', '', setting('whatsapp'))) ?>" target="_blank" rel="noopener"><?= e(t('contact.whatsapp')) ?></a></li><?php endif; ?>
+            <?php if (!setting('linkedin') && !setting('instagram') && !setting('x') && !setting('whatsapp')): ?><li class="muted"><?= e(t('footer.soon')) ?></li><?php endif; ?>
           </ul>
         </div>
       </div>
@@ -192,9 +202,9 @@ $nav = [
       </div>
 
       <div class="footer-bottom">
-        <span>© <?= date('Y') ?> <?= e($siteName) ?>. All rights reserved.</span>
-        <span class="muted">The content of this website is for general information and does not constitute legal advice.</span>
-        <button class="to-top" type="button" data-to-top>Back to top ↑</button>
+        <span>© <?= date('Y') ?> <?= e($siteName) ?>. <?= e(t('footer.rights')) ?></span>
+        <span class="muted"><?= e(t('footer.disclaimer')) ?></span>
+        <button class="to-top" type="button" data-to-top><?= e(t('footer.top')) ?></button>
       </div>
     </div>
   </footer>

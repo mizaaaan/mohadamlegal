@@ -34,6 +34,18 @@ $field = function (string $key, string $label, string $type = 'text', string $hi
     <?= $field('meta_description', 'Google description', 'textarea', 'The short description shown in Google search results (about 160 characters).') ?>
   </section>
 
+  <section class="panel" dir="rtl" lang="ar">
+    <h3 class="panel__title" dir="ltr" lang="en">Arabic version <small class="muted">(shown on the Arabic site, /ar)</small></h3>
+    <div class="grid-2">
+      <?= $field('site_name_ar', 'الاسم') ?>
+      <?= $field('site_title_ar', 'المسمّى المهني') ?>
+      <?= $field('address_ar', 'عنوان المكتب') ?>
+      <?= $field('office_hours_ar', 'ساعات العمل') ?>
+    </div>
+    <?= $field('tagline_ar', 'الشعار') ?>
+    <?= $field('meta_description_ar', 'وصف الموقع في جوجل', 'textarea') ?>
+  </section>
+
   <section class="panel">
     <h3 class="panel__title">Home page numbers</h3>
     <div class="grid-4">

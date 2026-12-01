@@ -10,6 +10,7 @@
   var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   var motion = root.classList.contains('motion') && hasGsap;
   var isDesktop = window.matchMedia('(min-width: 901px)').matches;
+  var rtl = document.documentElement.dir === 'rtl';
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var lenis = null;
 
@@ -46,11 +47,12 @@
     var walk = function (node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
-          var parts = child.textContent.split(/(\s+)/);
+          // Split on normal whitespace only, so a non-breaking space keeps words together
+          var parts = child.textContent.split(/([ \t\n\r]+)/);
           var frag = document.createDocumentFragment();
           parts.forEach(function (p) {
             if (p === '') return;
-            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            if (/^[ \t\n\r]+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
             var w = document.createElement('span'); w.className = 'w';
             var i = document.createElement('span'); i.className = 'w__i';
             i.textContent = p; w.appendChild(i); frag.appendChild(w);
@@ -266,7 +268,8 @@
     mm.add('(min-width: 901px)', function () {
       var distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
       var tween = gsap.to(track, {
-        x: function () { return -distance(); }, ease: 'none',
+        // RTL: cards are laid out from the right, so the track moves the other way
+        x: function () { return rtl ? distance() : -distance(); }, ease: 'none',
         scrollTrigger: {
           trigger: section, start: 'top top', end: function () { return '+=' + distance(); },
           pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
@@ -277,7 +280,7 @@
       $$('.practice-card', track).forEach(function (card) {
         gsap.from(card, {
           y: 60, opacity: 0.3, ease: 'none',
-          scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 95%', end: 'left 60%', scrub: true }
+          scrollTrigger: { trigger: card, containerAnimation: tween, start: rtl ? 'right 5%' : 'left 95%', end: rtl ? 'right 40%' : 'left 60%', scrub: true }
         });
       });
     });
@@ -335,7 +338,7 @@
       toggle.setAttribute('aria-expanded', String(state));
       menu.setAttribute('aria-hidden', String(!state));
       document.body.classList.toggle('menu-open', state);
-      if (label) label.textContent = state ? 'Close' : 'Menu';
+      if (label) label.textContent = state ? (toggle.getAttribute('data-label-close') || 'Close') : (toggle.getAttribute('data-label-open') || 'Menu');
 
       if (state) {
         menu.classList.add('is-open');
@@ -563,15 +566,15 @@
     document.addEventListener('keydown', function (e) {
       if (!lb.classList.contains('is-open')) return;
       if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(current - 1);
-      if (e.key === 'ArrowRight') show(current + 1);
+      if (e.key === 'ArrowLeft') show(current + (rtl ? 1 : -1));
+      if (e.key === 'ArrowRight') show(current + (rtl ? -1 : 1));
     });
     var startX = null;
     lb.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) {
       if (startX === null) return;
       var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 50) show(current + ((dx < 0) !== rtl ? 1 : -1));
       startX = null;
     });
   }
