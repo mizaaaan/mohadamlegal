@@ -32,7 +32,7 @@ $wa = preg_replace('/\D/', '', setting('whatsapp'));
       </div>
       <div class="contact-map img-reveal" data-reveal-img>
         <iframe title="Office location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=<?= urlencode(setting('address', 'Doha, Qatar')) ?>&output=embed"></iframe>
+          src="https://www.google.com/maps?q=<?= urlencode(setting('address', 'Doha, Qatar')) ?>&z=12&output=embed"></iframe>
       </div>
     </div>
 
