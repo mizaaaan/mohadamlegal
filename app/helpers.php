@@ -253,3 +253,68 @@ function abort(int $code = 404): never
     view('404', ['pageTitle' => t('404.title'), 'bodyClass' => 'page-404']);
     exit;
 }
+
+/* ---------------- Colour themes ---------------- */
+
+/** name => [label, background swatch, accent swatch] */
+function themes(): array
+{
+    return [
+        'champagne' => ['Champagne (original)', '#0b0d10', '#c6a15b'],
+        'royal'     => ['Royal Gold', '#050505', '#d4af37'],
+        'maroon'    => ['Qatar Maroon', '#300c18', '#d9b25f'],
+        'emerald'   => ['Emerald', '#0a2920', '#d6b25e'],
+        'platinum'  => ['Midnight Platinum', '#111a2f', '#e6eaf0'],
+    ];
+}
+
+/**
+ * Active theme. "?theme=name" starts a colour preview for this visitor only
+ * (stored in a cookie); "?theme=reset" ends it. Otherwise the theme chosen
+ * in Dashboard → Settings is used.
+ */
+function current_theme(): string
+{
+    static $theme = null;
+    if ($theme !== null) {
+        return $theme;
+    }
+    $saved = setting('theme', 'champagne');
+    $theme = isset(themes()[$saved]) ? $saved : 'champagne';
+
+    $q = $_GET['theme'] ?? null;
+    if (is_string($q)) {
+        if ($q === 'reset') {
+            setcookie('ma_theme', '', ['expires' => time() - 3600, 'path' => '/', 'samesite' => 'Lax']);
+            unset($_COOKIE['ma_theme']);
+        } elseif (isset(themes()[$q])) {
+            setcookie('ma_theme', $q, ['expires' => time() + 86400 * 30, 'path' => '/', 'samesite' => 'Lax']);
+            $_COOKIE['ma_theme'] = $q;
+        }
+    }
+    if (isset($_GET['themes']) && empty($_COOKIE['ma_theme'])) {
+        setcookie('ma_theme', $theme, ['expires' => time() + 86400 * 30, 'path' => '/', 'samesite' => 'Lax']);
+        $_COOKIE['ma_theme'] = $theme;
+    }
+    $preview = $_COOKIE['ma_theme'] ?? '';
+    if (is_string($preview) && isset(themes()[$preview])) {
+        $theme = $preview;
+    }
+    return $theme;
+}
+
+function theme_preview_active(): bool
+{
+    current_theme();
+    return isset($_COOKIE['ma_theme']) && isset(themes()[$_COOKIE['ma_theme']]);
+}
+
+/** Current URL with ?theme=... (other query parameters kept) */
+function theme_url(string $name): string
+{
+    $path = strtok($_SERVER['REQUEST_URI'] ?? '/', '?') ?: '/';
+    $qs = $_GET;
+    unset($qs['themes']);
+    $qs['theme'] = $name;
+    return $path . '?' . http_build_query($qs);
+}

@@ -47,6 +47,20 @@ $field = function (string $key, string $label, string $type = 'text', string $hi
   </section>
 
   <section class="panel">
+    <h3 class="panel__title">Website colours</h3>
+    <div class="theme-picker">
+      <?php $curTheme = $s['theme'] ?? 'champagne'; foreach (themes() as $tName => [$tLabel, $tBg, $tAccent]): ?>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="<?= e($tName) ?>" <?= $curTheme === $tName ? 'checked' : '' ?>>
+          <span class="theme-option__swatch" style="background: linear-gradient(135deg, <?= e($tBg) ?> 0 55%, <?= e($tAccent) ?> 55% 100%)"></span>
+          <span class="theme-option__label"><?= e($tLabel) ?></span>
+        </label>
+      <?php endforeach; ?>
+    </div>
+    <p class="hint">Want to compare first? Open <a href="<?= url('/') ?>?themes" target="_blank" rel="noopener">the website in colour preview mode ↗</a> and click the colour dots at the bottom of the screen. Previewing changes nothing for visitors.</p>
+  </section>
+
+  <section class="panel">
     <h3 class="panel__title">Home page numbers</h3>
     <div class="grid-4">
       <?= $field('years', 'Years of practice', 'number') ?>

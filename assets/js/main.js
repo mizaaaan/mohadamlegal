@@ -380,7 +380,7 @@
       var a = e.target.closest('a');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var href = a.getAttribute('href');
-      if (!href || a.target === '_blank' || a.hasAttribute('download')) return;
+      if (!href || a.target === '_blank' || a.hasAttribute('download') || a.hasAttribute('data-no-transition')) return;
       if (/^(mailto:|tel:|#|javascript:)/i.test(href)) return;
       var url = new URL(a.href, location.href);
       if (url.origin !== location.origin) return;

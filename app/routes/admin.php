@@ -503,6 +503,8 @@ function admin_settings(): void
             foreach ($keys as $k) {
                 save_setting($k, mb_substr(trim((string) ($_POST[$k] ?? '')), 0, 1000));
             }
+            $chosen = (string) ($_POST['theme'] ?? 'champagne');
+            save_setting('theme', isset(themes()[$chosen]) ? $chosen : 'champagne');
             if (!empty($_POST['remove_portrait'])) {
                 delete_upload(setting('portrait'));
                 save_setting('portrait', '');

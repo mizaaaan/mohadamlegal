@@ -133,15 +133,15 @@ $stats = [
     <div class="philosophy__media img-reveal" data-reveal-img>
       <div class="philosophy__art" data-parallax="0.12">
         <svg viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="600" height="760" fill="#14161b"/>
-          <g fill="none" stroke="#C6A15B" stroke-width="1" opacity=".7">
+          <rect width="600" height="760" style="fill: var(--ink-3)"/>
+          <g fill="none" style="stroke: var(--gold)" stroke-width="1" opacity=".7">
             <path d="M300 120v520M180 200h240"/>
             <path d="M180 200l-70 190h140zM420 200l-70 190h140z"/>
             <path d="M110 390a70 34 0 0 0 140 0M350 390a70 34 0 0 0 140 0"/>
             <path d="M230 640h140M250 640l20-40h60l20 40"/>
             <circle cx="300" cy="110" r="12"/>
           </g>
-          <circle cx="300" cy="380" r="260" fill="none" stroke="#C6A15B" stroke-width=".5" opacity=".2"/>
+          <circle cx="300" cy="380" r="260" fill="none" style="stroke: var(--gold)" stroke-width=".5" opacity=".2"/>
         </svg>
       </div>
     </div>
