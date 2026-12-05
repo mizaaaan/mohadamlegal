@@ -23,8 +23,11 @@ if (!schema_installed() && $path !== '/admin/setup') {
     redirect(url('admin/setup'));
 }
 
-// Upgrade the database when new columns are added (runs once per version)
-migrate_schema();
+// Upgrade the database when new columns are added (runs once per version).
+// On a fresh install the setup page creates the tables and runs this itself.
+if (schema_installed()) {
+    migrate_schema();
+}
 
 // Language: "/ar/..." is Arabic, everything else English
 set_lang('en');

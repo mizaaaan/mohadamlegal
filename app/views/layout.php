@@ -16,8 +16,9 @@ $nav = [
     '/contact'        => t('nav.contact'),
 ];
 $phoneHref = preg_replace('/[^\d+]/', '', setting('phone'));
+$theme = current_theme(); // sets the preview cookie, so it must run before any output
 ?><!doctype html>
-<html lang="<?= lang() ?>" dir="<?= dir_attr() ?>">
+<html lang="<?= lang() ?>" dir="<?= dir_attr() ?>"<?= $theme !== 'champagne' ? ' data-theme="' . e($theme) . '"' : '' ?>>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +28,7 @@ $phoneHref = preg_replace('/[^\d+]/', '', setting('phone'));
   <link rel="alternate" hreflang="en" href="<?= e(full_lurl($current, 'en')) ?>">
   <link rel="alternate" hreflang="ar" href="<?= e(full_lurl($current, 'ar')) ?>">
   <link rel="alternate" hreflang="x-default" href="<?= e(full_lurl($current, 'en')) ?>">
-  <meta name="theme-color" content="#0B0D10">
+  <meta name="theme-color" content="<?= e(themes()[$theme][1]) ?>">
   <?php if (config('noindex')): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 
   <meta property="og:site_name" content="<?= e($siteName) ?>">
@@ -208,6 +209,21 @@ $phoneHref = preg_replace('/[^\d+]/', '', setting('phone'));
       </div>
     </div>
   </footer>
+
+  <?php if (theme_preview_active()): ?>
+  <nav class="theme-dock" aria-label="Colour preview" lang="en" dir="ltr">
+    <span class="theme-dock__label">Colour preview</span>
+    <div class="theme-dock__list">
+      <?php foreach (themes() as $tName => [$tLabel, $tBg, $tAccent]): ?>
+        <a class="theme-dock__item<?= $tName === $theme ? ' is-active' : '' ?>" href="<?= e(theme_url($tName)) ?>" aria-label="<?= e($tLabel) ?>" data-no-transition>
+          <span class="theme-dock__swatch"><i style="background: <?= e($tBg) ?>"></i><i style="background: <?= e($tAccent) ?>"></i></span>
+          <span class="theme-dock__name"><?= e($tLabel) ?></span>
+        </a>
+      <?php endforeach; ?>
+    </div>
+    <a class="theme-dock__close" href="<?= e(theme_url('reset')) ?>" aria-label="Close colour preview" title="Close preview" data-no-transition>×</a>
+  </nav>
+  <?php endif; ?>
 
   <script src="<?= asset('vendor/gsap.min.js') ?>" defer></script>
   <script src="<?= asset('vendor/ScrollTrigger.min.js') ?>" defer></script>

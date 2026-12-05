@@ -10,13 +10,13 @@ $alt = $alt ?? sl('site_name');
     <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <radialGradient id="pg-glow" cx="50%" cy="38%" r="70%">
-          <stop offset="0" stop-color="#2a2418"/>
-          <stop offset=".55" stop-color="#14161b"/>
-          <stop offset="1" stop-color="#0b0d10"/>
+          <stop offset="0" style="stop-color: var(--portrait-glow, #2a2418)"/>
+          <stop offset=".55" style="stop-color: var(--ink-3)"/>
+          <stop offset="1" style="stop-color: var(--ink)"/>
         </radialGradient>
         <linearGradient id="pg-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#E2C88E"/>
-          <stop offset="1" stop-color="#9C7A3C"/>
+          <stop offset="0" style="stop-color: var(--gold-light)"/>
+          <stop offset="1" style="stop-color: var(--gold-deep)"/>
         </linearGradient>
       </defs>
       <rect width="400" height="520" fill="url(#pg-glow)"/>
@@ -25,7 +25,7 @@ $alt = $alt ?? sl('site_name');
         <circle cx="200" cy="230" r="96" stroke-width=".4" opacity=".5"/>
         <path d="M140 290V170l30 56 30-56v120M214 290l25-120 25 120M222 252h34" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
       </g>
-      <g stroke="#C6A15B" opacity=".18" fill="none">
+      <g style="stroke: var(--gold)" opacity=".18" fill="none">
         <path d="M0 470h400M200 400v120" stroke-width=".6"/>
         <circle cx="200" cy="520" r="70" stroke-width=".6"/>
       </g>
